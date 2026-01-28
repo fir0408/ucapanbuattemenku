@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>buat kamu</title>
+
+  <style>
+    body {
+      background: #f2f2f2;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 40px 28px;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #222;
+      white-space: pre-line;
+      min-height: 360px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 18px;
+      background: #222;
+      margin-left: 4px;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div id="text" class="text"></div>
+  </div>
+
+  <script>
+    const message = 
+`makasi dah jadi temen baikku selama setaun inii.
+jujur, kalo setaun lalu aku ga iseng buka line nearby, mungkin aku ga pernah kenal kamu.
+
+banyak hal baru, banyak insight positif, dan banyak dorongan kecil yang tanpa sadar ngebentuk aku sampai sekarang.
+dari obrolan random, raceto, sampe akhire bikin aku berani buka toko saphire dan jalanin jokian itu.
+
+makasih ya, beneran.
+
+tetep jadi orang baik, jaga diri baik-baik di sana.
+c u on top mas mas mbantul.
+jangan lupa, kalo suatu hari balik… mampir sini.
+
+— Pur`;
+
+    const textEl = document.getElementById("text");
+    let i = 0;
+
+    function typeText() {
+      if (i < message.length) {
+        textEl.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeText, 38); // kecepatan ngetik
+      }
+    }
+
+    typeText();
+  </script>
+
+</body>
+</html>
